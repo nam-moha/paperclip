@@ -88,14 +88,12 @@ function validateNode(path: string[], candidate: unknown, englishReference: unkn
     return;
   }
 
+  // Missing keys are allowed: i18next falls back to English for them, so a
+  // translation can land one surface at a time.
   const englishKeys = Object.keys(englishReference).sort();
   const candidateKeys = Object.keys(candidate).sort();
-  const missingKeys = englishKeys.filter((key) => !candidateKeys.includes(key));
   const extraKeys = candidateKeys.filter((key) => !englishKeys.includes(key));
 
-  for (const key of missingKeys) {
-    errors.push(`${formatPath([...path, key])} is missing`);
-  }
   for (const key of extraKeys) {
     errors.push(`${formatPath([...path, key])} is not defined in English`);
   }

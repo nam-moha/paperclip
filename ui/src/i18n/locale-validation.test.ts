@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { t } from ".";
+import { resolveInitialLocale, t } from ".";
 import en from "./locales/en.json";
 import { localeMessages } from "./locales";
 import { validateLocaleMessages } from "./locale-validation";
@@ -18,7 +18,7 @@ describe("locale validation", () => {
     }
   });
 
-  it("rejects missing and extra nested keys", () => {
+  it("allows missing keys but rejects extra nested keys", () => {
     expect(
       validateLocaleMessages({
         app: {
@@ -29,12 +29,15 @@ describe("locale validation", () => {
           },
         },
       }),
-    ).toEqual(
-      expect.arrayContaining([
-        "app.noCompanies.newCompany is missing",
-        "app.noCompanies.unexpected is not defined in English",
-      ]),
-    );
+    ).toEqual(["app.noCompanies.unexpected is not defined in English"]);
+  });
+
+  it("resolves the initial locale from storage, then browser languages, then English", () => {
+    const available = ["en", "vi", "pt-BR"];
+    expect(resolveInitialLocale("vi", ["pt-BR"], available)).toBe("vi");
+    expect(resolveInitialLocale("xx", ["vi-VN", "en"], available)).toBe("vi");
+    expect(resolveInitialLocale(null, ["pt-br"], available)).toBe("pt-BR");
+    expect(resolveInitialLocale(null, ["ja", "fr"], available)).toBe("en");
   });
 
   it("rejects non-string leaves", () => {

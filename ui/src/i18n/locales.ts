@@ -34,6 +34,19 @@ for (const [locale, messages] of Object.entries(localeMessages)) {
 
 export const supportedLocales = Object.keys(localeMessages);
 
+function countLeaves(value: unknown): number {
+  if (typeof value === "string") return 1;
+  if (!value || typeof value !== "object") return 0;
+  return Object.values(value).reduce<number>((sum, child) => sum + countLeaves(child), 0);
+}
+
+// Locale files may be partial (missing keys fall back to English). Only offer a
+// locale in the picker once at least half of the English strings are translated.
+const englishLeafCount = countLeaves(localeMessages[DEFAULT_LOCALE]);
+export const selectableLocales = supportedLocales.filter(
+  (locale) => locale === DEFAULT_LOCALE || countLeaves(localeMessages[locale]) * 2 >= englishLeafCount,
+);
+
 export const i18nextResources: Resource = Object.fromEntries(
   Object.entries(localeMessages).map(([locale, messages]) => [locale, { translation: messages }]),
 ) as Resource;
