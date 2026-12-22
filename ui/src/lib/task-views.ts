@@ -1,4 +1,5 @@
 import type { InboxTab } from "./inbox";
+import { t } from "@/i18n";
 
 /**
  * The single view registry behind the merged Tasks surface (PAP-670).
@@ -52,24 +53,24 @@ export interface TaskViewGroup {
 
 export const TASK_VIEW_GROUPS: TaskViewGroup[] = [
   {
-    label: "My work",
+    get label() { return t("taskViews.groups.myWork"); },
     views: [
-      { key: "mine", label: "Mine", surface: "inbox", inboxTab: "mine", hint: "Assigned to you or waiting on you" },
-      { key: "unread", label: "Unread", surface: "inbox", inboxTab: "unread", hint: "Tasks you touched with new activity" },
-      { key: "blocked", label: "Blocked", surface: "inbox", inboxTab: "blocked", hint: "Blocked tasks, grouped by blocker" },
-      { key: "recent", label: "Recent", surface: "inbox", inboxTab: "recent", hint: "Everything you touched lately" },
-      { key: "everything", label: "Everything", surface: "inbox", inboxTab: "all", hint: "Tasks, approvals, failed runs and join requests" },
-      { key: "archived", label: "Archived", surface: "issues", statuses: [], hint: "Tasks archived for you" },
+      { key: "mine", get label() { return t("taskViews.mine.label"); }, surface: "inbox", inboxTab: "mine", get hint() { return t("taskViews.mine.hint"); } },
+      { key: "unread", get label() { return t("taskViews.unread.label"); }, surface: "inbox", inboxTab: "unread", get hint() { return t("taskViews.unread.hint"); } },
+      { key: "blocked", get label() { return t("taskViews.blocked.label"); }, surface: "inbox", inboxTab: "blocked", get hint() { return t("taskViews.blocked.hint"); } },
+      { key: "recent", get label() { return t("taskViews.recent.label"); }, surface: "inbox", inboxTab: "recent", get hint() { return t("taskViews.recent.hint"); } },
+      { key: "everything", get label() { return t("taskViews.everything.label"); }, surface: "inbox", inboxTab: "all", get hint() { return t("taskViews.everything.hint"); } },
+      { key: "archived", get label() { return t("taskViews.archived.label"); }, surface: "issues", statuses: [], get hint() { return t("taskViews.archived.hint"); } },
     ],
   },
   {
-    label: "Organization",
+    get label() { return t("taskViews.groups.organization"); },
     views: [
-      { key: "needs_attention", label: "Needs attention", surface: "issues", statuses: [], hint: "Tasks with pending decisions", coordinatorOnly: true },
-      { key: "all", label: "All tasks", surface: "issues", statuses: [], hint: "Every task in the organization" },
-      { key: "active", label: "Active", surface: "issues", statuses: ["todo", "in_progress", "monitoring", "in_review", "blocked"], hint: "Open tasks, running or not" },
-      { key: "backlog", label: "Backlog", surface: "issues", statuses: ["backlog"], hint: "Not started yet" },
-      { key: "done", label: "Done", surface: "issues", statuses: ["done", "cancelled"], hint: "Completed and cancelled" },
+      { key: "needs_attention", get label() { return t("taskViews.needs_attention.label"); }, surface: "issues", statuses: [], get hint() { return t("taskViews.needs_attention.hint"); }, coordinatorOnly: true },
+      { key: "all", get label() { return t("taskViews.all.label"); }, surface: "issues", statuses: [], get hint() { return t("taskViews.all.hint"); } },
+      { key: "active", get label() { return t("taskViews.active.label"); }, surface: "issues", statuses: ["todo", "in_progress", "monitoring", "in_review", "blocked"], get hint() { return t("taskViews.active.hint"); } },
+      { key: "backlog", get label() { return t("taskViews.backlog.label"); }, surface: "issues", statuses: ["backlog"], get hint() { return t("taskViews.backlog.hint"); } },
+      { key: "done", get label() { return t("taskViews.done.label"); }, surface: "issues", statuses: ["done", "cancelled"], get hint() { return t("taskViews.done.hint"); } },
     ],
   },
 ];

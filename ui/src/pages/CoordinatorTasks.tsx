@@ -42,6 +42,7 @@ import { uiRefresh } from "@/lib/ui-refresh";
 import { loadTaskListView, saveTaskListView, taskListViews, taskListViewStorageKey, type TaskListView } from "@/lib/task-list-views";
 import { normalizeTaskViewKey, ORGANIZATION_SCOPED_PARAMS, taskView } from "@/lib/task-views";
 import type { Issue } from "@paperclipai/shared";
+import { useTranslation } from "@/i18n";
 
 const pageSize = 200;
 
@@ -57,6 +58,7 @@ function loadTaskLayout(key: string | null): TaskLayout {
 /** Coordinator's existing IA and attention feed, rendered with the production
  * components reviewed in Design proposals / Pages / Tasks. */
 export function CoordinatorTasks({ viewControl }: { viewControl?: ReactNode } = {}) {
+  const { t } = useTranslation();
   const { selectedCompanyId: companyId } = useCompany();
   const { userId, loaded: identitySettled } = useCoordinatorWorkspaceEnabled();
   const { openNewIssue } = useDialogActions();
@@ -187,7 +189,7 @@ export function CoordinatorTasks({ viewControl }: { viewControl?: ReactNode } = 
         includeAgentCreatedTasks: true, includeRoutineExecutions: true,
       }, { signal });
       if (!deferredQuery && !participantAgentId && !originKind && ids.some(id => !rows.some(row => row.id === id))) {
-        throw new Error("Some tasks with pending decisions couldn’t load.");
+        throw new Error(t("taskList.pendingDecisionTasksLoadError"));
       }
       return rows;
     },
@@ -235,8 +237,8 @@ export function CoordinatorTasks({ viewControl }: { viewControl?: ReactNode } = 
   const items: TaskListItem[] = [...new Map(scopedRecords.map(issue => [issue.id, issue])).values()].map(issue => ({
     issue: { ...issue, project: issue.project ?? projectById.get(issue.projectId ?? "") },
     unread: unreadIds.has(issue.id) || issue.isUnreadForMe === true,
-    createdBy: issue.createdByAgentId ? agentById.get(issue.createdByAgentId)?.name ?? "Unknown agent" : users.get(issue.createdByUserId ?? "")?.label ?? "Unknown user",
-    assignee: issue.assigneeAgentId ? agentById.get(issue.assigneeAgentId)?.name ?? "Unknown agent" : users.get(issue.assigneeUserId ?? "")?.label ?? formatUserLabel(issue.assigneeUserId),
+    createdBy: issue.createdByAgentId ? agentById.get(issue.createdByAgentId)?.name ?? t("taskList.unknownAgent") : users.get(issue.createdByUserId ?? "")?.label ?? t("taskList.unknownUser"),
+    assignee: issue.assigneeAgentId ? agentById.get(issue.assigneeAgentId)?.name ?? t("taskList.unknownAgent") : users.get(issue.assigneeUserId ?? "")?.label ?? formatUserLabel(issue.assigneeUserId),
     assigneeAgent: agentById.get(issue.assigneeAgentId ?? ""),
     assigneeUserAvatarUrl: users.get(issue.assigneeUserId ?? "")?.image,
   }));
@@ -248,7 +250,7 @@ export function CoordinatorTasks({ viewControl }: { viewControl?: ReactNode } = 
     initialFilters: { labels: params.getAll("label").filter(Boolean), assignees: params.getAll("assignee"), participantAgentId: participantAgentId ?? null, statuses: initialStatuses, routineTasksOnly, ...urlUpdatedFilter },
   });
   const filteredAgent = resolveFilteredTaskAgent(agents.data, collection.filters.participantAgentId, collection.filters.assignees);
-  const pageTitle = filteredAgent ? `${filteredAgent.name}'s Tasks` : "Tasks";
+  const pageTitle = filteredAgent ? t("issues.agentTitle", { name: filteredAgent.name }) : t("nav.tasks");
   const filteredAgentLeadingKey = filteredAgent
     ? JSON.stringify([filteredAgent.id, filteredAgent.avatarUrl ?? null, filteredAgent.appearance ?? null])
     : undefined;
@@ -256,11 +258,11 @@ export function CoordinatorTasks({ viewControl }: { viewControl?: ReactNode } = 
     setBreadcrumbs([
       filteredAgent
         ? {
-            label: `${filteredAgent.name}'s Tasks`,
+            label: t("issues.agentTitle", { name: filteredAgent.name }),
             leading: <AgentAvatar agent={filteredAgent} size={uiRefresh ? 32 : 24} />,
             leadingKey: `agent-tasks:${filteredAgentLeadingKey}`,
           }
-        : { label: "Tasks" },
+        : { label: t("nav.tasks") },
     ]);
   }, [setBreadcrumbs, filteredAgent?.id, filteredAgent?.name, filteredAgentLeadingKey]);
   useEffect(() => {
@@ -354,8 +356,8 @@ export function CoordinatorTasks({ viewControl }: { viewControl?: ReactNode } = 
   const enrichItem = (item: TaskListItem): TaskListItem => ({ ...item, issue: enrichIssueRow(item.issue) });
   const narrowed = query || collection.activeFilterCount || view === "inbox" || view === "unread";
   const empty = <EmptyState icon={narrowed ? SearchX : ListChecks}
-    message={narrowed ? "No tasks match this view" : archivedView ? "No archived tasks" : needsAttention ? "No tasks need a decision." : "No tasks in this organization"}
-    action={narrowed ? "Clear filters" : needsAttention || archivedView ? undefined : "New Task"}
+    message={narrowed ? t("taskList.emptyNoMatch") : archivedView ? t("taskList.emptyArchived") : needsAttention ? t("taskList.emptyNeedsDecision") : t("taskList.emptyOrganization")}
+    action={narrowed ? t("taskList.clearFilters") : needsAttention || archivedView ? undefined : t("nav.newTask")}
     onAction={narrowed ? clearFilters : () => openNewIssue()} />;
   const issueLinkState = createIssueDetailLocationState(pageTitle, `${location.pathname}${location.search}`, "issues");
   const retry = () => {
@@ -367,17 +369,17 @@ export function CoordinatorTasks({ viewControl }: { viewControl?: ReactNode } = 
     if (collection.filters.liveOnly) void liveRuns.refetch();
   };
 
-  if (!companyId) return <EmptyState icon={ListChecks} message="Select an organization to view tasks." />;
-  if (archivedView && identitySettled && !userId) return <EmptyState icon={ListChecks} message="Sign in to view archived tasks." />;
-  return <FlyoutAppearanceProvider><TruncatedTextMarqueeProvider><section ref={listRef} className="coordinator-task-list task-row-design-preview flex min-w-0 flex-col gap-8" aria-label="Tasks">
+  if (!companyId) return <EmptyState icon={ListChecks} message={t("taskList.selectOrganization")} />;
+  if (archivedView && identitySettled && !userId) return <EmptyState icon={ListChecks} message={t("taskList.signInArchived")} />;
+  return <FlyoutAppearanceProvider><TruncatedTextMarqueeProvider><section ref={listRef} className="coordinator-task-list task-row-design-preview flex min-w-0 flex-col gap-8" aria-label={t("nav.tasks")}>
     <TaskListToolbar view={view} onViewChange={setView} viewControl={viewControl}
       query={collection.query} onQueryChange={collection.setQuery} layout={collection.layout} onLayoutChange={collection.setLayout}
       allExpanded={collection.allExpanded} onToggleExpanded={collection.toggleExpanded} onNewTask={() => openNewIssue()}
       filters={{ enableRoutineTasksFilter: true, state: collection.filters, onChange: updateFilters, activeFilterCount: collection.activeFilterCount,
         agents: agents.data ?? [], projects: projects.data ?? [], labels: labels.data ?? [], currentUserId: userId, creators: collection.creators }} />
-    {error ? <div role="alert" className="flex items-center gap-2 text-sm text-destructive"><span>{error instanceof Error ? error.message : "Could not load tasks"}</span><Button variant="outline" size="sm" onClick={retry}>Retry</Button></div> : null}
-    {rowDetailsError ? <div role="status" className="flex items-center gap-2 text-sm text-muted-foreground"><span>Task details couldn’t load.</span><Button variant="ghost" size="sm" onClick={() => void retryRowDetails()}>Retry</Button></div> : null}
-    {pending ? <p role="status" className="text-sm text-muted-foreground">Loading tasks…</p> : !error && <>
+    {error ? <div role="alert" className="flex items-center gap-2 text-sm text-destructive"><span>{error instanceof Error ? error.message : t("taskList.loadError")}</span><Button variant="outline" size="sm" onClick={retry}>{t("taskList.retry")}</Button></div> : null}
+    {rowDetailsError ? <div role="status" className="flex items-center gap-2 text-sm text-muted-foreground"><span>{t("taskList.rowDetailsError")}</span><Button variant="ghost" size="sm" onClick={() => void retryRowDetails()}>{t("taskList.retry")}</Button></div> : null}
+    {pending ? <p role="status" className="text-sm text-muted-foreground">{t("taskList.loading")}</p> : !error && <>
       <div hidden={collection.layout !== "list"} className="design-task-list-panel">{collection.matchingItems.length ? <TaskList key={companyId}
         items={(needsAttention ? collection.matchingItems : collection.visibleItems).map(enrichItem)} allItems={collection.companyItems.map(enrichItem)}
         preferenceLocation={userId ? { companyId, collectionKey: `coordinator-tasks:${userId}` } : undefined}

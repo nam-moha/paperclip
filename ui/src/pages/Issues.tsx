@@ -51,6 +51,7 @@ import {
 import { useTaskArchiveAction } from "../hooks/useTaskArchiveAction";
 import { useUpdateIssueMutation } from "../hooks/useUpdateIssueMutation";
 import { usePageContentReady } from "../hooks/usePageContentReady";
+import { useTranslation } from "@/i18n";
 
 const WORKSPACE_FILTER_ISSUE_LIMIT = 1000;
 const ISSUES_PAGE_SIZE = 100;
@@ -126,6 +127,7 @@ export function Issues() {
 }
 
 function StreamlinedTasks() {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -176,13 +178,13 @@ function StreamlinedTasks() {
     return (
       <Inbox
         tab={definition.inboxTab}
-        surfaceLabel="Tasks"
+        surfaceLabel={t("issues.title")}
         toolbarContext={(
           <div className="flex min-w-0 items-center gap-2">
             {viewsMenu}
-            <Button size="sm" variant="outline" aria-label="New Task" onClick={() => openNewIssue()}>
+            <Button size="sm" variant="outline" aria-label={t("issues.newTask")} onClick={() => openNewIssue()}>
               <Plus className="h-4 w-4 sm:mr-1" />
-              <span className="hidden sm:inline">New Task</span>
+              <span className="hidden sm:inline">{t("issues.newTask")}</span>
             </Button>
           </div>
         )}
@@ -198,6 +200,7 @@ function OrganizationIssues({
   initialStatuses,
   archiveView,
 }: { toolbarContext?: ReactNode; initialStatuses?: string[]; archiveView?: "archived" | "include" } = {}) {
+  const { t } = useTranslation();
   const { enabled: streamlinedUiEnabled } = useStreamlinedUiEnabled();
   const issuesPresentation = resolveIssuesPresentation(streamlinedUiEnabled);
   const { selectedCompanyId } = useCompany();
@@ -319,7 +322,7 @@ function OrganizationIssues({
     () => resolveFilteredTaskAgent(agents, participantAgentId, activeAssignees),
     [agents, participantAgentId, activeAssignees],
   );
-  const pageTitle = filteredAgent ? `${filteredAgent.name}'s Tasks` : "Tasks";
+  const pageTitle = filteredAgent ? t("issues.agentTitle", { name: filteredAgent.name }) : t("issues.title");
   const filteredAgentLeadingKey = filteredAgent
     ? JSON.stringify([filteredAgent.id, filteredAgent.avatarUrl ?? null, filteredAgent.appearance ?? null])
     : undefined;
@@ -338,13 +341,13 @@ function OrganizationIssues({
     setBreadcrumbs([
       filteredAgent
         ? {
-            label: `${filteredAgent.name}'s Tasks`,
+            label: t("issues.agentTitle", { name: filteredAgent.name }),
             leading: <AgentAvatar agent={filteredAgent} size={uiRefresh ? 32 : 24} />,
             leadingKey: `agent-tasks:${filteredAgentLeadingKey}`,
           }
-        : { label: "Tasks" },
+        : { label: t("issues.title") },
     ]);
-  }, [setBreadcrumbs, filteredAgent?.id, filteredAgent?.name, filteredAgentLeadingKey]);
+  }, [setBreadcrumbs, filteredAgent?.id, filteredAgent?.name, filteredAgentLeadingKey, t]);
 
   const issuePageSize = workspaceIdFilter ? WORKSPACE_FILTER_ISSUE_LIMIT : ISSUES_PAGE_SIZE;
 
@@ -422,15 +425,15 @@ function OrganizationIssues({
       <EmptyState
         icon={CircleDot}
         message={streamlinedUiEnabled
-          ? "Select an organization to view tasks."
-          : "Select a company to view tasks."}
+          ? t("issues.selectOrganization")
+          : t("issues.selectCompany")}
       />
     );
   }
 
   if (archiveView === "archived" && !userId) return identitySettled
-    ? <EmptyState icon={CircleDot} message="Sign in to view archived tasks." />
-    : <p role="status">Loading archived tasks…</p>;
+    ? <EmptyState icon={CircleDot} message={t("issues.signInArchived")} />
+    : <p role="status">{t("issues.loadingArchived")}</p>;
 
   if (issuesView.kind === "error") return <QueryErrorState size="page" error={issuesView.error} action="load tasks" onRetry={issuesView.retry} retrying={issuesView.isFetching} />;
 
@@ -443,7 +446,7 @@ function OrganizationIssues({
           data-testid="issues-filter-updating"
           className="mb-2 text-xs text-muted-foreground"
         >
-          Updating tasks…
+          {t("issues.updating")}
         </div>
       ) : null}
       <div aria-busy={isFilterUpdating || undefined}>

@@ -1,10 +1,11 @@
 import type { Issue } from "@paperclipai/shared";
+import { t } from "@/i18n";
 
 export const taskListViews = [
-  { value: "inbox", label: "Mine" },
-  { value: "unread", label: "Unread" },
-  { value: "blocked", label: "Needs attention" },
-  { value: "all", label: "All tasks" },
+  { value: "inbox", get label() { return t("taskList.views.mine"); } },
+  { value: "unread", get label() { return t("taskList.views.unread"); } },
+  { value: "blocked", get label() { return t("taskList.views.needsAttention"); } },
+  { value: "all", get label() { return t("taskList.views.all"); } },
 ] as const;
 
 export type TaskListView = typeof taskListViews[number]["value"];

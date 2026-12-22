@@ -12,6 +12,7 @@ import { loadTaskListView, taskListViewStorageKey } from "@/lib/task-list-views"
 import { DEFAULT_TASK_VIEW, ORGANIZATION_SCOPED_PARAMS, normalizeTaskViewKey, resolveInitialTaskView, taskView, type TaskViewKey } from "@/lib/task-views";
 import { Navigate, useLocation, useNavigate, useSearchParams } from "@/lib/router";
 import { Inbox } from "./Inbox";
+import { useTranslation } from "@/i18n";
 
 const CoordinatorTasks = lazy(() => import("./CoordinatorTasks").then((module) => ({ default: module.CoordinatorTasks })));
 
@@ -27,6 +28,7 @@ function loadView(key: string, userId: string | null): TaskViewKey {
 }
 
 export function CoordinatorTaskViews() {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const { selectedCompanyId } = useCompany();
   const { userId, loaded } = useCoordinatorWorkspaceEnabled();
@@ -67,9 +69,9 @@ export function CoordinatorTaskViews() {
       </Suspense>
     );
   }
-  return <section className="coordinator-task-list" aria-label="Tasks"><Inbox
+  return <section className="coordinator-task-list" aria-label={t("nav.tasks")}><Inbox
     tab={definition.inboxTab}
-    surfaceLabel="Tasks"
-    toolbarContext={<div className="flex min-w-0 items-center gap-2">{views}<Button variant="outline" size="sm" onClick={() => openNewIssue()}><Plus className="size-4" />New Task</Button></div>}
+    surfaceLabel={t("nav.tasks")}
+    toolbarContext={<div className="flex min-w-0 items-center gap-2">{views}<Button variant="outline" size="sm" onClick={() => openNewIssue()}><Plus className="size-4" />{t("nav.newTask")}</Button></div>}
   /></section>;
 }

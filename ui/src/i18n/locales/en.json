@@ -85,6 +85,61 @@
     },
     "noOrgHierarchy": "No organizational hierarchy defined."
   },
+  "issues": {
+    "agentTitle": "{{name}}'s Tasks",
+    "title": "Tasks",
+    "newTask": "New Task",
+    "selectOrganization": "Select an organization to view tasks.",
+    "selectCompany": "Select a company to view tasks.",
+    "signInArchived": "Sign in to view archived tasks.",
+    "loadingArchived": "Loading archived tasks…",
+    "updating": "Updating tasks…"
+  },
+  "kanban": {
+    "columnTitle": "{{status}}: {{count}}",
+    "showMore": "Show {{count}} more",
+    "showingCount": "Showing {{visible}} of {{total}}",
+    "needsNextStepTitle": "This task needs a next step",
+    "needsNextStepAria": "Needs next step",
+    "nextStep": "Next step",
+    "live": "Live",
+    "subtasksRunningBelow_one": "{{count}} sub-task running below",
+    "subtasksRunningBelow_other": "{{count}} sub-tasks running below",
+    "liveBelow": "{{count}} live below",
+    "boardColumnsLabel": "Task board columns"
+  },
+  "issueFilters": {
+    "updatedWithin": {
+      "any": "Any time",
+      "last24h": "Last 24 hours",
+      "last3d": "Last 3 days",
+      "last7d": "Last 7 days",
+      "last30d": "Last 30 days",
+      "custom": "Custom range"
+    },
+    "externalObject": {
+      "failed": "Any failed",
+      "waiting": "Any waiting",
+      "running": "Any running",
+      "auth_required": "Auth required",
+      "rate_limited": "Rate limited",
+      "unreachable": "Unreachable",
+      "stale": "Stale",
+      "none": "No external objects"
+    },
+    "quick": {
+      "all": "All",
+      "active": "Active",
+      "backlog": "Backlog",
+      "done": "Done"
+    }
+  },
+  "priority": {
+    "critical": "Critical",
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low"
+  },
   "status": {
     "in_progress": "In Progress",
     "monitoring": "Monitoring",
@@ -263,5 +318,116 @@
   },
   "language": {
     "label": "Language"
+  },
+  "taskList": {
+    "pendingDecisionTasksLoadError": "Some tasks with pending decisions couldn’t load.",
+    "unknownAgent": "Unknown agent",
+    "unknownUser": "Unknown user",
+    "emptyNoMatch": "No tasks match this view",
+    "emptyArchived": "No archived tasks",
+    "emptyNeedsDecision": "No tasks need a decision.",
+    "emptyOrganization": "No tasks in this organization",
+    "clearFilters": "Clear filters",
+    "selectOrganization": "Select an organization to view tasks.",
+    "signInArchived": "Sign in to view archived tasks.",
+    "loadError": "Could not load tasks",
+    "retry": "Retry",
+    "rowDetailsError": "Task details couldn’t load.",
+    "loading": "Loading tasks…",
+    "user": "User",
+    "unassigned": "Unassigned",
+    "collapseTask": "Collapse {{title}}",
+    "expandTask": "Expand {{title}}",
+    "noProject": "No project",
+    "densityTaskList": "{{density}} task list",
+    "taskGroup": "{{title}} task group",
+    "renderingProgress": "Rendering {{shown}} of {{total}} tasks",
+    "showMore": "Show more tasks",
+    "taskListAria": "Task list",
+    "taskListColumnsAria": "Task list columns",
+    "sortAscending": "{{label}}: sort ascending",
+    "sortDescending": "{{label}}: sort descending",
+    "dragInstructions": "Click to sort. Drag horizontally to reorder, or use Alt plus Left or Right Arrow.",
+    "reorderHelp": "Drag to reorder columns, or use Alt plus Left or Right Arrow. Click to sort.",
+    "taskHierarchy": "Task hierarchy",
+    "columnsLabel": "Columns",
+    "resetDefaults": "Reset defaults",
+    "columns": {
+      "task": "Task",
+      "taskId": "Task ID",
+      "createdBy": "Created by",
+      "assignee": "Assignee",
+      "project": "Project",
+      "parentTask": "Parent Task",
+      "tags": "Tags",
+      "worktree": "Worktree",
+      "lastUpdated": "Last updated"
+    },
+    "views": {
+      "mine": "Mine",
+      "unread": "Unread",
+      "needsAttention": "Needs attention",
+      "all": "All tasks"
+    },
+    "toolbar": {
+      "controls": "Task list controls",
+      "taskView": "Task view: {{view}}",
+      "taskViews": "Task views",
+      "views": "Views",
+      "searchPlaceholder": "Search tasks…",
+      "layout": "Task layout",
+      "collapseAll": "Collapse all tasks",
+      "expandAll": "Expand all tasks"
+    }
+  },
+  "taskViews": {
+    "mine": {
+      "label": "Mine",
+      "hint": "Assigned to you or waiting on you"
+    },
+    "unread": {
+      "label": "Unread",
+      "hint": "Tasks you touched with new activity"
+    },
+    "blocked": {
+      "label": "Blocked",
+      "hint": "Blocked tasks, grouped by blocker"
+    },
+    "recent": {
+      "label": "Recent",
+      "hint": "Everything you touched lately"
+    },
+    "everything": {
+      "label": "Everything",
+      "hint": "Tasks, approvals, failed runs and join requests"
+    },
+    "archived": {
+      "label": "Archived",
+      "hint": "Tasks archived for you"
+    },
+    "needs_attention": {
+      "label": "Needs attention",
+      "hint": "Tasks with pending decisions"
+    },
+    "all": {
+      "label": "All tasks",
+      "hint": "Every task in the organization"
+    },
+    "active": {
+      "label": "Active",
+      "hint": "Open tasks, running or not"
+    },
+    "backlog": {
+      "label": "Backlog",
+      "hint": "Not started yet"
+    },
+    "done": {
+      "label": "Done",
+      "hint": "Completed and cancelled"
+    },
+    "groups": {
+      "myWork": "My work",
+      "organization": "Organization"
+    }
   }
 }

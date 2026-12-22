@@ -6,6 +6,7 @@ import {
   type Issue,
   type IssueLabel,
 } from "@paperclipai/shared";
+import { t } from "@/i18n";
 
 export function filterTokenForCatalogLabel(
   label: Pick<IssueLabel, "id" | "name" | "labelKey" | "labelValue">,
@@ -103,12 +104,12 @@ const ISSUE_UPDATED_WINDOW_MS: Record<Exclude<IssueUpdatedWithin, "custom">, num
 
 /** Same words as the Search page's "Updated within" filter, plus 3 days. */
 export const issueUpdatedWithinOptions: ReadonlyArray<{ value: IssueUpdatedWithin | null; label: string }> = [
-  { value: null, label: "Any time" },
-  { value: "24h", label: "Last 24 hours" },
-  { value: "3d", label: "Last 3 days" },
-  { value: "7d", label: "Last 7 days" },
-  { value: "30d", label: "Last 30 days" },
-  { value: "custom", label: "Custom range" },
+  { value: null, get label() { return t("issueFilters.updatedWithin.any"); } },
+  { value: "24h", get label() { return t("issueFilters.updatedWithin.last24h"); } },
+  { value: "3d", get label() { return t("issueFilters.updatedWithin.last3d"); } },
+  { value: "7d", get label() { return t("issueFilters.updatedWithin.last7d"); } },
+  { value: "30d", get label() { return t("issueFilters.updatedWithin.last30d"); } },
+  { value: "custom", get label() { return t("issueFilters.updatedWithin.custom"); } },
 ];
 
 const ISSUE_UPDATED_WITHIN_VALUES = new Set<string>(["24h", "3d", "7d", "30d", "custom"]);
@@ -249,21 +250,24 @@ const EXTERNAL_OBJECT_FILTER_LABELS: Record<string, string> = {
 };
 
 export function externalObjectFilterLabel(value: string): string {
-  return EXTERNAL_OBJECT_FILTER_LABELS[value] ?? issueFilterLabel(value);
+  return EXTERNAL_OBJECT_FILTER_LABELS[value]
+    ? t(`issueFilters.externalObject.${value}`, { defaultValue: EXTERNAL_OBJECT_FILTER_LABELS[value] })
+    : issueFilterLabel(value);
 }
 
 export const issueStatusOrder = ["in_progress", "monitoring", "todo", "backlog", "in_review", "blocked", "done", "cancelled"];
 export const issuePriorityOrder = ["critical", "high", "medium", "low"];
 
 export const issueQuickFilterPresets = [
-  { label: "All", statuses: [] as string[] },
-  { label: "Active", statuses: ["todo", "in_progress", "monitoring", "in_review", "blocked"] },
-  { label: "Backlog", statuses: ["backlog"] },
-  { label: "Done", statuses: ["done", "cancelled"] },
+  { get label() { return t("issueFilters.quick.all"); }, statuses: [] as string[] },
+  { get label() { return t("issueFilters.quick.active"); }, statuses: ["todo", "in_progress", "monitoring", "in_review", "blocked"] },
+  { get label() { return t("issueFilters.quick.backlog"); }, statuses: ["backlog"] },
+  { get label() { return t("issueFilters.quick.done"); }, statuses: ["done", "cancelled"] },
 ];
 
 export function issueFilterLabel(value: string): string {
-  return value.replace(/_/g, " ").replace(/\b\w/g, (char) => char.toUpperCase());
+  const label = value.replace(/_/g, " ").replace(/\b\w/g, (char) => char.toUpperCase());
+  return t(`status.${value}`, { defaultValue: t(`priority.${value}`, { defaultValue: label }) });
 }
 
 export function issueFilterArraysEqual(a: string[], b: string[]): boolean {
