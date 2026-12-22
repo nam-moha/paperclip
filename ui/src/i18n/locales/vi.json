@@ -1,9 +1,655 @@
 {
   "app": {
     "noCompanies": {
-      "title": "Tạo công ty đầu tiên của bạn",
-      "description": "Bắt đầu bằng cách tạo một công ty.",
-      "newCompany": "Công ty mới"
+      "title": "Tạo tổ chức đầu tiên của bạn",
+      "description": "Bắt đầu bằng cách tạo một tổ chức.",
+      "newCompany": "Tổ chức mới"
+    }
+  },
+  "dashboard": {
+    "breadcrumb": "Tổng quan",
+    "welcome": {
+      "message": "Chào mừng đến với Paperclip. Hãy tạo tổ chức và agent đầu tiên để bắt đầu.",
+      "action": "Bắt đầu"
+    },
+    "selectOrganization": "Tạo hoặc chọn một tổ chức để xem tổng quan.",
+    "importedPaused": {
+      "title_other": "{{count}} agent được nhập đang tạm dừng và sẽ không chạy.",
+      "resuming": "Đang tiếp tục…",
+      "resumeAll": "Tiếp tục tất cả",
+      "body": "Agent nhập từ tổ chức khác mặc định ở trạng thái tạm dừng để an toàn. Hãy cho chúng chạy tiếp để các công việc đã giao có thể bắt đầu."
+    },
+    "allPaused": {
+      "title": "Tất cả agent trong tổ chức đang tạm dừng — sẽ không có gì chạy.",
+      "reviewAgents": "Xem lại agent",
+      "body": "Cho ít nhất một agent chạy tiếp để các công việc đã giao có thể bắt đầu."
+    },
+    "noAgents": {
+      "message": "Bạn chưa có agent nào.",
+      "action": "Tạo agent tại đây"
+    },
+    "budgetIncidents": {
+      "title_other": "{{count}} sự cố ngân sách đang mở",
+      "detail": "{{pausedAgents}} agent tạm dừng · {{pausedProjects}} dự án tạm dừng · {{pendingApprovals}} yêu cầu ngân sách chờ duyệt",
+      "openBudgets": "Mở ngân sách"
+    },
+    "metrics": {
+      "agentsEnabled": "Agent đang bật",
+      "agentsDescription": "{{running}} đang chạy, {{paused}} tạm dừng, {{error}} lỗi",
+      "tasksInProgress": "Công việc đang làm",
+      "tasksDescription": "{{open}} đang mở, {{blocked}} bị chặn",
+      "monthSpend": "Chi tiêu tháng",
+      "budgetUtilization": "{{percent}}% ngân sách {{budget}}",
+      "unlimitedBudget": "Không giới hạn ngân sách",
+      "pendingApprovals": "Chờ duyệt",
+      "budgetOverridesAwaiting": "{{count}} yêu cầu vượt ngân sách đang chờ duyệt",
+      "awaitingReview": "Đang chờ duyệt"
+    },
+    "charts": {
+      "runActivity": "Hoạt động chạy",
+      "tasksByPriority": "Công việc theo mức ưu tiên",
+      "tasksByStatus": "Công việc theo trạng thái",
+      "successRate": "Tỷ lệ thành công",
+      "last14Days": "14 ngày qua"
+    },
+    "recentActivity": "Hoạt động gần đây",
+    "recentTasks": "Công việc gần đây",
+    "noTasks": "Chưa có công việc nào."
+  },
+  "agents": {
+    "breadcrumb": "Agent",
+    "selectOrganization": "Chọn một tổ chức để xem agent.",
+    "environment": {
+      "local": "Cục bộ",
+      "paperclipHost": "Máy chủ Paperclip",
+      "loading": "Đang tải môi trường",
+      "unavailable": "Môi trường không khả dụng",
+      "sandbox": "Sandbox",
+      "managedByPaperclip": "Do Paperclip quản lý",
+      "sandboxProvider": "Nhà cung cấp sandbox {{provider}}",
+      "unknown": "Môi trường không xác định"
+    },
+    "setUp": "Thiết lập",
+    "invalidReportingChain": "Chuỗi báo cáo không hợp lệ",
+    "lastHeartbeat": "Heartbeat gần nhất",
+    "empty": {
+      "message": "Tạo agent đầu tiên để bắt đầu.",
+      "action": "Agent mới"
+    },
+    "chat": {
+      "ariaLabel": "Chat với {{name}}",
+      "label": "Chat",
+      "tooltip": "chat với agent này"
+    },
+    "noOrgHierarchy": "Chưa có sơ đồ tổ chức."
+  },
+  "inbox": {
+    "markAsRead": "Đánh dấu đã đọc",
+    "retry": "Thử lại",
+    "dismiss": "Bỏ qua",
+    "approve": "Duyệt",
+    "reject": "Từ chối",
+    "cancel": "Huỷ",
+    "failedRun": {
+      "exitedWithError": "Lượt chạy kết thúc với lỗi.",
+      "thinking": "Đang suy nghĩ",
+      "tryingAgainIn": "Thử lại sau {{seconds}} giây…",
+      "attemptFailed": "Không hoàn thành được lần này. Tin nhắn của bạn đã được lưu.",
+      "title": "Lượt chạy thất bại",
+      "titleWithAgent": "Lượt chạy thất bại — {{agent}}"
+    },
+    "userAction": {
+      "approval": "Cần phê duyệt",
+      "question": "Trả lời câu hỏi đang chờ",
+      "reconnect": "Đăng nhập tài khoản AI",
+      "provider_billing": "Kiểm tra thanh toán và mức dùng của nhà cung cấp",
+      "assign_agent": "Giao cho một agent",
+      "choose_model": "Chọn model được hỗ trợ",
+      "resume": "Công việc đang tạm dừng",
+      "budget": "Đã chạm giới hạn ngân sách",
+      "project_access": "Agent cần quyền truy cập dự án",
+      "confirm_owner_stop": "Xác nhận máy chủ trước đã dừng",
+      "confirm_run_stopped": "Xác nhận lượt chạy trước đã dừng",
+      "unblock": "Agent cần bạn hỗ trợ"
+    },
+    "approvalStatus": {
+      "pending": "đang chờ",
+      "revision_requested": "yêu cầu chỉnh sửa",
+      "approved": "đã duyệt",
+      "rejected": "đã từ chối",
+      "cancelled": "đã huỷ"
+    },
+    "approval": {
+      "requestedBy": "yêu cầu bởi {{name}}",
+      "updated": "cập nhật {{time}}"
+    },
+    "joinRequest": {
+      "agent": "Yêu cầu tham gia của agent",
+      "agentNamed": "Yêu cầu tham gia của agent: {{name}}",
+      "human": "Yêu cầu tham gia của thành viên",
+      "requestedFromIp": "yêu cầu {{time}} từ IP {{ip}}",
+      "adapter": "adapter: {{adapter}}"
+    },
+    "surface": {
+      "inbox": "Hộp thư",
+      "tasks": "Công việc"
+    },
+    "controlsAriaLabel": "Điều khiển {{surface}}",
+    "creator": {
+      "localUser": "Người dùng cục bộ",
+      "me": "Tôi"
+    },
+    "toast": {
+      "retryFailedBody": "Không thể chạy lại"
+    },
+    "selectOrganization": "Chọn một tổ chức để xem {{surface}}.",
+    "filterFeedback": {
+      "liveOnly": "Chỉ lượt chạy trực tiếp — các công việc đang gắn với một lượt chạy của agent.",
+      "activeStatuses": "Trạng thái đang hoạt động — công việc đang mở, dù agent có đang chạy hay không."
+    },
+    "optionalSourceError": "Một số mục trong hộp thư không tải được. Đang hiển thị các mục có sẵn.",
+    "retryMissingItems": "Tải lại mục còn thiếu",
+    "tabs": {
+      "mine": "Của tôi",
+      "recent": "Gần đây",
+      "unread": "Chưa đọc",
+      "blocked": "Bị chặn",
+      "all": "Tất cả"
+    },
+    "searchPlaceholder": "Tìm trong {{surface}}…",
+    "toolbar": {
+      "group": "Nhóm",
+      "sort": "Sắp xếp",
+      "chooseColumns": "Chọn các cột hiển thị",
+      "disableNesting": "Tắt lồng cha-con",
+      "enableNesting": "Bật lồng cha-con"
+    },
+    "groupBy": {
+      "none": "Không",
+      "type": "Loại",
+      "assignee": "Người phụ trách",
+      "project": "Dự án",
+      "workspace": "Không gian làm việc"
+    },
+    "markAllRead": {
+      "marking": "Đang đánh dấu…",
+      "button": "Đánh dấu tất cả đã đọc",
+      "confirmTitle": "Đánh dấu tất cả đã đọc?",
+      "confirmDescription_other": "Thao tác này sẽ đánh dấu {{count}} mục chưa đọc là đã đọc."
+    },
+    "loadError": "Không thể tải hộp thư: {{error}}",
+    "empty": {
+      "search": "Không có mục nào khớp với tìm kiếm.",
+      "mine": "Hộp thư trống.",
+      "unread": "Không có mục mới.",
+      "recent": "Không có mục gần đây.",
+      "filters": "Không có mục nào khớp bộ lọc."
+    },
+    "subtasks": {
+      "collapse": "Thu gọn việc con",
+      "expand": "Mở rộng việc con",
+      "count_other": "({{count}} việc con)"
+    },
+    "searchSection": {
+      "archived": "Đã lưu trữ",
+      "otherResults": "Kết quả khác"
+    },
+    "newTaskInGroup": "Công việc mới trong {{group}}",
+    "earlier": "Trước đó",
+    "alerts": {
+      "title": "Cảnh báo",
+      "agentErrors_other": "agent đang gặp lỗi",
+      "budgetAt": "Đã dùng",
+      "budgetUtilizationThisMonth": "ngân sách tháng này"
+    }
+  },
+  "issues": {
+    "title": "Công việc",
+    "newTask": "Công việc mới",
+    "selectOrganization": "Chọn một tổ chức để xem công việc.",
+    "selectCompany": "Chọn một tổ chức để xem công việc.",
+    "signInArchived": "Đăng nhập để xem công việc đã lưu trữ.",
+    "loadingArchived": "Đang tải công việc đã lưu trữ…",
+    "updating": "Đang cập nhật công việc…"
+  },
+  "kanban": {
+    "columnTitle": "{{status}}: {{count}}",
+    "showMore": "Hiện thêm {{count}}",
+    "showingCount": "Đang hiện {{visible}}/{{total}}",
+    "needsNextStepTitle": "Công việc này cần bước tiếp theo",
+    "needsNextStepAria": "Cần bước tiếp theo",
+    "nextStep": "Bước tiếp theo",
+    "live": "Đang chạy",
+    "subtasksRunningBelow_other": "{{count}} việc con đang chạy bên dưới",
+    "liveBelow": "{{count}} đang chạy bên dưới",
+    "boardColumnsLabel": "Các cột bảng công việc"
+  },
+  "issueFilters": {
+    "updatedWithin": {
+      "any": "Bất kỳ lúc nào",
+      "last24h": "24 giờ qua",
+      "last3d": "3 ngày qua",
+      "last7d": "7 ngày qua",
+      "last30d": "30 ngày qua",
+      "custom": "Tuỳ chọn khoảng"
+    },
+    "externalObject": {
+      "failed": "Có lỗi",
+      "waiting": "Đang chờ",
+      "running": "Đang chạy",
+      "auth_required": "Cần xác thực",
+      "rate_limited": "Bị giới hạn tần suất",
+      "unreachable": "Không kết nối được",
+      "stale": "Đã cũ",
+      "none": "Không có đối tượng ngoài"
+    },
+    "quick": {
+      "all": "Tất cả",
+      "active": "Đang hoạt động",
+      "backlog": "Tồn đọng",
+      "done": "Hoàn thành"
+    }
+  },
+  "priority": {
+    "critical": "Khẩn cấp",
+    "high": "Cao",
+    "medium": "Trung bình",
+    "low": "Thấp"
+  },
+  "status": {
+    "in_progress": "Đang làm",
+    "monitoring": "Đang theo dõi",
+    "todo": "Cần làm",
+    "backlog": "Tồn đọng",
+    "in_review": "Đang duyệt",
+    "blocked": "Bị chặn",
+    "done": "Hoàn thành",
+    "cancelled": "Đã huỷ",
+    "idle": "Rảnh",
+    "changeStatus": "Đổi trạng thái (hiện tại: {{current}})"
+  },
+  "issuesList": {
+    "olderThanDay": "Cũ hơn 1 ngày",
+    "olderThanWeek": "Cũ hơn 1 tuần",
+    "searchTasksPlaceholder": "Tìm công việc...",
+    "searchTasks": "Tìm công việc",
+    "localUser": "Người dùng cục bộ",
+    "me": "Tôi",
+    "user": "Người dùng",
+    "createTask": "Tạo công việc",
+    "newTask": "Công việc mới",
+    "createNamed": "Tạo {{label}}",
+    "newNamed": "{{label}} mới",
+    "externalFilterError": "Không thể lọc công việc theo trạng thái bên ngoài: {{message}}",
+    "retryExternalStatuses": "Tải lại trạng thái bên ngoài",
+    "searchLimit": "Hiển thị tối đa {{limit}} kết quả. Hãy tìm cụ thể hơn để thu hẹp.",
+    "boardLimit": "Một số cột chỉ hiện tối đa {{limit}} công việc. Hãy lọc hoặc tìm kiếm để xem phần còn lại.",
+    "retryHierarchy": "Tải lại phân cấp",
+    "emptyFiltered": "Không có công việc nào khớp bộ lọc hoặc tìm kiếm hiện tại.",
+    "newTaskIn": "Công việc mới trong {{group}}",
+    "rendering": "Đang hiển thị {{shown}}/{{total}} công việc",
+    "progress": {
+      "done": "Xong {{done}}/{{total}}",
+      "inProgress": "{{count}} đang làm",
+      "blocked": "{{count}} bị chặn",
+      "costTitle": "{{runs}} trên {{subTasks}}",
+      "runs_other": "{{runs}} lượt chạy",
+      "subTasks_other": "{{count}} việc con",
+      "tokens": "{{tokens}} token",
+      "runtime": "{{runtime}} thời gian chạy",
+      "ariaLabel": "Tiến độ hoàn thành việc con",
+      "nextUp": "Tiếp theo",
+      "waitingOnBlockers": "Đang chờ việc chặn",
+      "noActiveSubTasks": "Không có việc con đang hoạt động",
+      "allSubTasksDone": "Đã xong tất cả việc con",
+      "noActionableSubTasks": "Không có việc con cần xử lý"
+    },
+    "groups": {
+      "noWorkspace": "Không có không gian làm việc",
+      "noProject": "Không có dự án",
+      "noParent": "Không có việc cha",
+      "unassigned": "Chưa giao"
+    },
+    "toolbar": {
+      "taskControls": "Điều khiển công việc",
+      "viewMode": "Chế độ xem",
+      "listView": "Dạng danh sách",
+      "boardView": "Dạng bảng",
+      "disableNesting": "Tắt lồng cha-con",
+      "enableNesting": "Bật lồng cha-con",
+      "comfortableCards": "Thẻ thoáng",
+      "compactCards": "Thẻ gọn",
+      "expandColdLanes": "Mở rộng cột ít hoạt động",
+      "collapseColdLanes": "Thu gọn cột ít hoạt động",
+      "cardsPerColumn": "Số thẻ mỗi cột",
+      "perColumn": "{{pageSize}} mỗi cột",
+      "resetBoardDensity": "Đặt lại mật độ bảng",
+      "chooseColumns": "Chọn các cột công việc hiển thị",
+      "sort": "Sắp xếp",
+      "group": "Nhóm"
+    },
+    "sortFields": {
+      "workflow": "Quy trình",
+      "status": "Trạng thái",
+      "priority": "Ưu tiên",
+      "title": "Tiêu đề",
+      "created": "Ngày tạo",
+      "updated": "Ngày cập nhật"
+    },
+    "groupByOptions": {
+      "status": "Trạng thái",
+      "priority": "Ưu tiên",
+      "assignee": "Người phụ trách",
+      "project": "Dự án",
+      "workspace": "Không gian làm việc",
+      "parent": "Việc cha",
+      "none": "Không"
+    },
+    "row": {
+      "blockedBy": "bị chặn bởi {{label}}",
+      "blockedByStep": "bị chặn bởi {{label}} · bước {{step}}",
+      "andMore": "... và {{count}} mục khác",
+      "subTasksCollapsed": "(việc con)",
+      "subTaskCount_other": "({{count}} việc con)",
+      "paused": "Tạm dừng",
+      "needsNextStep": "Cần bước tiếp theo",
+      "needsNextStepTitle": "Công việc này cần bước tiếp theo",
+      "collapseSubTasks": "Thu gọn việc con",
+      "expandSubTasks": "Mở rộng việc con",
+      "collapseTitle": "Thu gọn {{title}}",
+      "expandTitle": "Mở rộng {{title}}"
+    },
+    "assignee": {
+      "placeholder": "Người phụ trách",
+      "searchPlaceholder": "Tìm người phụ trách...",
+      "noResponsible": "Chưa có người phụ trách"
+    },
+    "statusLabel": {
+      "backlog": "Tồn đọng",
+      "todo": "Cần làm",
+      "in_progress": "Đang làm",
+      "monitoring": "Đang theo dõi",
+      "in_review": "Đang duyệt",
+      "done": "Hoàn thành",
+      "blocked": "Bị chặn",
+      "cancelled": "Đã huỷ"
+    }
+  },
+  "nav": {
+    "newTask": "Công việc mới",
+    "newTaskMobile": "Công việc mới",
+    "search": "Tìm kiếm",
+    "dashboard": "Tổng quan",
+    "chat": "Chat",
+    "tasks": "Công việc",
+    "inbox": "Hộp thư",
+    "home": "Trang chủ",
+    "decisions": "Quyết định",
+    "status": "Trạng thái",
+    "beta": "beta",
+    "conferenceRoom": "Phòng họp",
+    "work": "Công việc",
+    "projects": "Dự án",
+    "routines": "Việc định kỳ",
+    "artifacts": "Sản phẩm",
+    "databases": "Cơ sở dữ liệu",
+    "goals": "Mục tiêu",
+    "workspaces": "Không gian làm việc",
+    "org": "Tổ chức",
+    "organization": "Tổ chức",
+    "agents": "Agent",
+    "skills": "Kỹ năng",
+    "plugins": "Plugin",
+    "audit": "Kiểm tra",
+    "timeline": "Dòng thời gian",
+    "costs": "Chi phí",
+    "activity": "Hoạt động",
+    "commentary": "Bình luận",
+    "settings": "Cài đặt",
+    "unreadChats": "chat chưa đọc",
+    "unread": "chưa đọc",
+    "decisionsBadge": "quyết định",
+    "chatUnreadAria_other": "Chat, {{count}} cuộc trò chuyện chưa đọc",
+    "mobileNavigation": "Điều hướng di động",
+    "recents": "Gần đây",
+    "globalSearch": "Tìm kiếm toàn cục",
+    "searchTooltip": "Tìm công việc, agent, dự án",
+    "workspaceNavigation": "Điều hướng không gian làm việc",
+    "morePages": "Các trang khác",
+    "more": "Thêm",
+    "connectApps": "Kết nối ứng dụng"
+  },
+  "account": {
+    "openMenu": "Mở menu tài khoản",
+    "account": "Tài khoản",
+    "viewProfile": "Xem hồ sơ",
+    "user": "Người dùng",
+    "signedIn": "Đã đăng nhập",
+    "localWorkspace": "Không gian cục bộ",
+    "invite": "Mời",
+    "settings": "Cài đặt",
+    "documentation": "Tài liệu",
+    "signOut": "Đăng xuất",
+    "signingOut": "Đang đăng xuất...",
+    "shareFeedback": "Gửi góp ý",
+    "viewCommit": "Xem commit {{commit}} trên GitHub",
+    "sha": "SHA {{sha}}"
+  },
+  "layout": {
+    "skipToMainContent": "Chuyển đến nội dung chính",
+    "closeSidebar": "Đóng thanh bên",
+    "openSidebar": "Mở thanh bên",
+    "hideProperties": "Ẩn thuộc tính",
+    "showProperties": "Hiện thuộc tính",
+    "workspace": "Không gian làm việc",
+    "chats": "Chat",
+    "agent": "Agent",
+    "settings": "Cài đặt",
+    "apps": "Ứng dụng",
+    "skills": "Kỹ năng",
+    "section": "Mục",
+    "companyArchivedTitle": "{{name}} đã được lưu trữ",
+    "companyArchivedBody": "Đã chuyển sang {{name}}."
+  },
+  "commandPalette": {
+    "searchPlaceholder": "Tìm công việc, agent, dự án...",
+    "noQuickMatchesPress": "Không có công việc khớp nhanh. Nhấn",
+    "noQuickMatchesTo": "để",
+    "searchAllEmphasis": "tìm tất cả",
+    "noQuickMatchesRefine": "hoặc gõ tiếp để thu hẹp.",
+    "noResults": "Không tìm thấy kết quả.",
+    "searchAllFor": "Tìm tất cả cho",
+    "openFullSearch": "mở tìm kiếm đầy đủ",
+    "groups": {
+      "search": "Tìm kiếm",
+      "quickFilters": "Bộ lọc nhanh",
+      "projects": "Dự án",
+      "actions": "Thao tác",
+      "pages": "Trang",
+      "tasks": "Công việc",
+      "agents": "Agent"
+    },
+    "actions": {
+      "createTask": "Tạo công việc mới",
+      "openFileInIssue": "Mở tệp trong công việc này...",
+      "createAgent": "Tạo agent mới",
+      "createProject": "Tạo dự án mới"
+    },
+    "pages": {
+      "dashboard": "Tổng quan",
+      "myWork": "Việc của tôi",
+      "inbox": "Hộp thư",
+      "tasks": "Công việc",
+      "projects": "Dự án",
+      "goals": "Mục tiêu",
+      "agents": "Agent",
+      "costs": "Chi phí",
+      "activity": "Hoạt động"
+    }
+  },
+  "sidebar": {
+    "agents": "Agent",
+    "projects": "Dự án",
+    "newAgent": "Agent mới",
+    "newProject": "Dự án mới",
+    "agentsSectionActions": "Thao tác mục Agent",
+    "projectsSectionActions": "Thao tác mục Dự án",
+    "browseAgents": "Xem các agent",
+    "browseProjects": "Xem các dự án",
+    "agentSort": "Sắp xếp agent",
+    "projectSort": "Sắp xếp dự án",
+    "sort": {
+      "top": "Hàng đầu",
+      "alphabetical": "Theo bảng chữ cái",
+      "recent": "Gần đây"
+    },
+    "seeAllAgents": "Xem tất cả agent",
+    "openActionsFor": "Mở thao tác cho {{name}}",
+    "invalidReportingChain": "Chuỗi báo cáo không hợp lệ",
+    "agentPausedByBudget": "Agent bị tạm dừng do ngân sách",
+    "projectPausedByBudget": "Dự án bị tạm dừng do ngân sách",
+    "privateProject": "Dự án riêng tư",
+    "leaving": "Đang rời...",
+    "leaveProject": "Rời dự án",
+    "agentMenu": {
+      "star": "Gắn sao agent",
+      "unstar": "Bỏ gắn sao",
+      "edit": "Sửa agent",
+      "pause": "Tạm dừng agent",
+      "resume": "Tiếp tục agent",
+      "updating": "Đang cập nhật...",
+      "budgetPaused": "Tạm dừng do ngân sách",
+      "invalidOrgChain": "Chuỗi tổ chức không hợp lệ",
+      "budgetPausedTitle": "Agent bị tạm dừng do giới hạn ngân sách",
+      "leave": "Rời agent"
+    },
+    "toast": {
+      "agentPaused": "Đã tạm dừng agent",
+      "agentResumed": "Đã tiếp tục agent",
+      "pauseFailed": "Không thể tạm dừng agent",
+      "resumeFailed": "Không thể tiếp tục agent"
+    }
+  },
+  "theme": {
+    "appearance": "Giao diện",
+    "light": "Sáng",
+    "dark": "Tối",
+    "system": "Theo hệ thống",
+    "switchToLight": "Chuyển sang giao diện sáng",
+    "switchToDark": "Chuyển sang giao diện tối"
+  },
+  "language": {
+    "label": "Ngôn ngữ"
+  },
+  "taskList": {
+    "pendingDecisionTasksLoadError": "Một số công việc đang chờ quyết định không tải được.",
+    "unknownAgent": "Agent không xác định",
+    "unknownUser": "Người dùng không xác định",
+    "emptyNoMatch": "Không có công việc nào khớp với view này",
+    "emptyArchived": "Không có công việc đã lưu trữ",
+    "emptyNeedsDecision": "Không có công việc nào cần quyết định.",
+    "emptyOrganization": "Tổ chức này chưa có công việc nào",
+    "clearFilters": "Xoá bộ lọc",
+    "selectOrganization": "Chọn một tổ chức để xem công việc.",
+    "signInArchived": "Đăng nhập để xem công việc đã lưu trữ.",
+    "loadError": "Không tải được danh sách công việc",
+    "retry": "Thử lại",
+    "rowDetailsError": "Không tải được chi tiết công việc.",
+    "loading": "Đang tải công việc…",
+    "user": "Người dùng",
+    "unassigned": "Chưa giao",
+    "collapseTask": "Thu gọn {{title}}",
+    "expandTask": "Mở rộng {{title}}",
+    "noProject": "Không có dự án",
+    "densityTaskList": "Danh sách công việc {{density}}",
+    "taskGroup": "Nhóm công việc {{title}}",
+    "renderingProgress": "Đang hiển thị {{shown}}/{{total}} công việc",
+    "showMore": "Hiện thêm công việc",
+    "taskListAria": "Danh sách công việc",
+    "taskListColumnsAria": "Các cột danh sách công việc",
+    "sortAscending": "{{label}}: sắp xếp tăng dần",
+    "sortDescending": "{{label}}: sắp xếp giảm dần",
+    "dragInstructions": "Bấm để sắp xếp. Kéo ngang để đổi thứ tự, hoặc dùng Alt + mũi tên trái/phải.",
+    "reorderHelp": "Kéo để đổi thứ tự cột, hoặc dùng Alt + mũi tên trái/phải. Bấm để sắp xếp.",
+    "taskHierarchy": "Phân cấp công việc",
+    "columnsLabel": "Cột",
+    "resetDefaults": "Đặt lại mặc định",
+    "columns": {
+      "task": "Công việc",
+      "taskId": "Mã",
+      "createdBy": "Người tạo",
+      "assignee": "Người phụ trách",
+      "project": "Dự án",
+      "parentTask": "Việc cha",
+      "tags": "Thẻ",
+      "worktree": "Worktree",
+      "lastUpdated": "Cập nhật lần cuối"
+    },
+    "views": {
+      "mine": "Của tôi",
+      "unread": "Chưa đọc",
+      "needsAttention": "Cần chú ý",
+      "all": "Tất cả công việc"
+    },
+    "toolbar": {
+      "controls": "Điều khiển danh sách công việc",
+      "taskView": "View công việc: {{view}}",
+      "taskViews": "Các view công việc",
+      "views": "View",
+      "searchPlaceholder": "Tìm công việc…",
+      "layout": "Bố cục công việc",
+      "collapseAll": "Thu gọn tất cả",
+      "expandAll": "Mở rộng tất cả"
+    }
+  },
+  "taskViews": {
+    "mine": {
+      "label": "Của tôi",
+      "hint": "Giao cho bạn hoặc đang chờ bạn"
+    },
+    "unread": {
+      "label": "Chưa đọc",
+      "hint": "Công việc bạn từng tham gia có hoạt động mới"
+    },
+    "blocked": {
+      "label": "Bị chặn",
+      "hint": "Công việc bị chặn, nhóm theo việc chặn"
+    },
+    "recent": {
+      "label": "Gần đây",
+      "hint": "Mọi thứ bạn tham gia gần đây"
+    },
+    "everything": {
+      "label": "Tất cả",
+      "hint": "Công việc, phê duyệt, lượt chạy lỗi và yêu cầu tham gia"
+    },
+    "archived": {
+      "label": "Đã lưu trữ",
+      "hint": "Công việc bạn đã lưu trữ"
+    },
+    "needs_attention": {
+      "label": "Cần chú ý",
+      "hint": "Công việc đang chờ quyết định"
+    },
+    "all": {
+      "label": "Tất cả công việc",
+      "hint": "Mọi công việc trong tổ chức"
+    },
+    "active": {
+      "label": "Đang hoạt động",
+      "hint": "Công việc đang mở, đang chạy hoặc chưa"
+    },
+    "backlog": {
+      "label": "Tồn đọng",
+      "hint": "Chưa bắt đầu"
+    },
+    "done": {
+      "label": "Hoàn thành",
+      "hint": "Đã xong và đã huỷ"
+    },
+    "groups": {
+      "myWork": "Việc của tôi",
+      "organization": "Tổ chức"
     }
   }
 }
