@@ -10,6 +10,7 @@ import {
   type LocalAppBrandAssets,
 } from "@/lib/app-brand-assets";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "@/i18n";
 
 export interface ConnectAppsLogoItem {
   readonly id: string;
@@ -305,6 +306,7 @@ export function SidebarConnectApps({
   paused = false,
   className,
 }: SidebarConnectAppsProps) {
+  const { t } = useTranslation();
   const { isMobile, setSidebarOpen } = useSidebar();
   const prefersReducedMotion = usePrefersReducedMotion();
   const documentVisible = useDocumentVisible();
@@ -421,7 +423,7 @@ export function SidebarConnectApps({
             )
           }
         >
-          <span className="min-w-0 truncate">Connect apps</span>
+          <span className="min-w-0 truncate">{t("nav.connectApps")}</span>
           <span
             ref={stackRef}
             className="sidebar-connect-apps-stack"

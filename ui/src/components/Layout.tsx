@@ -66,6 +66,7 @@ import { cn } from "../lib/utils";
 import { NotFoundPage } from "../pages/NotFound";
 import { PluginSlotMount, resolveRouteSidebarSlot, usePluginSlots } from "../plugins/slots";
 import { DEVICE_STORAGE_KEYS } from "@/lib/device-storage";
+import { t as translate, useTranslation } from "@/i18n";
 
 const DesignSandboxSidebar = lazy(() =>
   import("./DesignSandboxSidebar").then((module) => ({ default: module.DesignSandboxSidebar })),
@@ -151,6 +152,7 @@ const RESERVED_APP_SUBPATHS = new Set([
 ]);
 
 export function Layout({ sidebarSections }: { sidebarSections?: ReactNode }) {
+  const { t } = useTranslation();
   const designSandbox = useDesignSandbox();
   const {
     sidebarOpen,
@@ -341,16 +343,16 @@ export function Layout({ sidebarSections }: { sidebarSections?: ReactNode }) {
     </Suspense>
   ) : null;
   const mobileDrawerContextualLabel = isAgentChatRoute
-    ? "Chats"
+    ? t("layout.chats")
     : shellRoute.builtInContextualSurface === "agent"
-      ? "Agent"
+      ? t("layout.agent")
       : isCompanySettingsRoute
-        ? "Settings"
+        ? t("layout.settings")
         : appDetailApplicationId || isAppsRoute || isToolsRoute
-          ? "Apps"
+          ? t("layout.apps")
           : shellRoute.builtInContextualSurface === "skills"
-            ? "Skills"
-            : routeSidebarSlot?.displayName ?? "Section";
+            ? t("layout.skills")
+            : routeSidebarSlot?.displayName ?? t("layout.section");
   const defaultMobileDrawerPane: "workspace" | "contextual" =
     hasSecondarySidebar && mobileContextualNav == null ? "contextual" : "workspace";
   const [mobileDrawerPane, setMobileDrawerPane] = useState<"workspace" | "contextual">(defaultMobileDrawerPane);
@@ -448,8 +450,8 @@ export function Layout({ sidebarSections }: { sidebarSections?: ReactNode }) {
     });
     if (bounce) {
       pushToast?.({
-        title: `${matchedCompany.name} is archived`,
-        body: `Switched to ${bounce.name}.`,
+        title: translate("layout.companyArchivedTitle", { name: matchedCompany.name }),
+        body: translate("layout.companyArchivedBody", { name: bounce.name }),
         tone: "info",
         dedupeKey: `archived-company-bounce:${matchedCompany.id}`,
       });
@@ -648,7 +650,7 @@ export function Layout({ sidebarSections }: { sidebarSections?: ReactNode }) {
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-(--z-200) focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
-        Skip to Main Content
+        {t("layout.skipToMainContent")}
       </a>
       <WorktreeBanner />
       <DevRestartBanner devServer={health?.devServer} />
@@ -788,7 +790,7 @@ export function Layout({ sidebarSections }: { sidebarSections?: ReactNode }) {
           data-slot="mobile-drawer-backdrop"
           className={uiStyle("fixed inset-0 z-40 bg-black/50", "fixed inset-0 z-40 bg-scrim")}
           onClick={() => setSidebarOpen(false)}
-          aria-label="Close sidebar"
+          aria-label={t("layout.closeSidebar")}
         />
       )}
       {isMobile ? (
@@ -820,7 +822,7 @@ export function Layout({ sidebarSections }: { sidebarSections?: ReactNode }) {
                 {mobileDrawerPane === "contextual" ? (
                   <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 ) : null}
-                <span className="truncate">Workspace</span>
+                <span className="truncate">{t("layout.workspace")}</span>
               </button>
               <button
                 type="button"

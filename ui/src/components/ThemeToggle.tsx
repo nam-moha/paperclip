@@ -12,6 +12,7 @@ import {
 import { useFlyoutAppearance } from "@/components/ui/flyout";
 import { useSidebar } from "@/context/SidebarContext";
 import { useTheme } from "@/context/ThemeContext";
+import { useTranslation } from "@/i18n";
 import { cn } from "@/lib/utils";
 
 interface ThemeToggleProps {
@@ -56,6 +57,7 @@ function isOnSubmenuPath(x: number, y: number, row: DOMRect, menu: DOMRect) {
 }
 
 function AppearanceMenu({ className, variant, onAfterToggle }: ThemeToggleProps) {
+  const { t } = useTranslation();
   const { preference, setTheme } = useTheme();
   const { isMobile } = useSidebar();
   const refreshed = useFlyoutAppearance() === "refreshed";
@@ -110,7 +112,7 @@ function AppearanceMenu({ className, variant, onAfterToggle }: ThemeToggleProps)
     <DropdownMenu modal={false} open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger
         ref={trigger}
-        aria-label="Appearance"
+        aria-label={t("theme.appearance")}
         className={cn(
           "flex w-full items-center text-left text-foreground transition-colors hover:bg-accent data-[state=open]:bg-accent",
           compact
@@ -141,10 +143,10 @@ function AppearanceMenu({ className, variant, onAfterToggle }: ThemeToggleProps)
           <Contrast className="size-4" />
         </span>
         <span className="min-w-0 flex-1">
-          <span className={compact ? undefined : "block text-sm font-medium"}>Appearance</span>
+          <span className={compact ? undefined : "block text-sm font-medium"}>{t("theme.appearance")}</span>
           {!compact && (
             <span className="block text-xs text-muted-foreground">
-              {options.find(option => option.value === preference)?.label}
+              {t(`theme.${preference}`)}
             </span>
           )}
         </span>
@@ -152,7 +154,7 @@ function AppearanceMenu({ className, variant, onAfterToggle }: ThemeToggleProps)
       </DropdownMenuTrigger>
       <DropdownMenuContent
         ref={content}
-        aria-label="Appearance"
+        aria-label={t("theme.appearance")}
         side={isMobile ? "top" : "right"}
         align="start"
         {...(open && menuOffsets(compact, refreshed, isMobile))}
@@ -188,7 +190,7 @@ function AppearanceMenu({ className, variant, onAfterToggle }: ThemeToggleProps)
               <span className="flex size-5 shrink-0 items-center justify-center text-muted-foreground">
                 <Icon className="size-4" />
               </span>
-              {label}
+              {t(`theme.${value}`)}
             </DropdownMenuRadioItem>
           ))}
         </DropdownMenuRadioGroup>
@@ -198,13 +200,14 @@ function AppearanceMenu({ className, variant, onAfterToggle }: ThemeToggleProps)
 }
 
 export function ThemeToggle({ className, variant = "icon", onAfterToggle }: ThemeToggleProps) {
+  const { t } = useTranslation();
   const { theme, toggleTheme } = useTheme();
   if (variant !== "icon") {
     return <AppearanceMenu className={className} variant={variant} onAfterToggle={onAfterToggle} />;
   }
 
   const isDark = theme === "dark";
-  const label = isDark ? "Switch to light mode" : "Switch to dark mode";
+  const label = isDark ? t("theme.switchToLight") : t("theme.switchToDark");
   const Icon = isDark ? Sun : Moon;
   return (
     <Button
