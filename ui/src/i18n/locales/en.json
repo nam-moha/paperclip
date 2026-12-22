@@ -6,6 +6,18 @@
       "newCompany": "New Organization"
     }
   },
+  "status": {
+    "in_progress": "In Progress",
+    "monitoring": "Monitoring",
+    "todo": "Todo",
+    "backlog": "Backlog",
+    "in_review": "In Review",
+    "blocked": "Blocked",
+    "done": "Done",
+    "cancelled": "Cancelled",
+    "idle": "Idle",
+    "changeStatus": "Change status (current: {{current}})"
+  },
   "nav": {
     "newTask": "New Task",
     "newTaskMobile": "New task",
@@ -82,6 +94,85 @@
     "section": "Section",
     "companyArchivedTitle": "{{name}} is archived",
     "companyArchivedBody": "Switched to {{name}}."
+  },
+  "commandPalette": {
+    "searchPlaceholder": "Search tasks, agents, projects...",
+    "noQuickMatchesPress": "No quick task matches. Press",
+    "noQuickMatchesTo": "to",
+    "searchAllEmphasis": "search all",
+    "noQuickMatchesRefine": "or keep typing to refine.",
+    "noResults": "No results found.",
+    "searchAllFor": "Search all for",
+    "openFullSearch": "open full search",
+    "groups": {
+      "search": "Search",
+      "quickFilters": "Quick filters",
+      "projects": "Projects",
+      "actions": "Actions",
+      "pages": "Pages",
+      "tasks": "Tasks",
+      "agents": "Agents"
+    },
+    "actions": {
+      "createTask": "Create new task",
+      "openFileInIssue": "Open file in this issue...",
+      "createAgent": "Create new agent",
+      "createProject": "Create new project"
+    },
+    "pages": {
+      "dashboard": "Dashboard",
+      "myWork": "My work",
+      "inbox": "Inbox",
+      "tasks": "Tasks",
+      "projects": "Projects",
+      "goals": "Goals",
+      "agents": "Agents",
+      "costs": "Costs",
+      "activity": "Activity"
+    }
+  },
+  "sidebar": {
+    "agents": "Agents",
+    "projects": "Projects",
+    "newAgent": "New agent",
+    "newProject": "New project",
+    "agentsSectionActions": "Agents section actions",
+    "projectsSectionActions": "Projects section actions",
+    "browseAgents": "Browse agents",
+    "browseProjects": "Browse projects",
+    "agentSort": "Agent sort",
+    "projectSort": "Project sort",
+    "sort": {
+      "top": "Top",
+      "alphabetical": "Alphabetical",
+      "recent": "Recent"
+    },
+    "seeAllAgents": "See all agents",
+    "openActionsFor": "Open actions for {{name}}",
+    "invalidReportingChain": "Invalid reporting chain",
+    "agentPausedByBudget": "Agent paused by budget",
+    "projectPausedByBudget": "Project paused by budget",
+    "privateProject": "Private project",
+    "leaving": "Leaving...",
+    "leaveProject": "Leave project",
+    "agentMenu": {
+      "star": "Star agent",
+      "unstar": "Remove from starred",
+      "edit": "Edit agent",
+      "pause": "Pause agent",
+      "resume": "Resume agent",
+      "updating": "Updating...",
+      "budgetPaused": "Budget paused",
+      "invalidOrgChain": "Invalid org chain",
+      "budgetPausedTitle": "Agent was paused by budget limits",
+      "leave": "Leave agent"
+    },
+    "toast": {
+      "agentPaused": "Agent paused",
+      "agentResumed": "Agent resumed",
+      "pauseFailed": "Could not pause agent",
+      "resumeFailed": "Could not resume agent"
+    }
   },
   "theme": {
     "appearance": "Appearance",
