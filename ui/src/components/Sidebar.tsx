@@ -195,7 +195,8 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
           <SidebarNavItem to="/search" label={t("nav.search")} icon={Search} />
           {responsibilitiesHome ? (
             <>
-              <SidebarNavItem to="/responsibilities" label={t("nav.dashboard")} icon={Compass} />
+              <SidebarNavItem to="/responsibilities" label="Responsibilities" icon={Compass} />
+              {dashboardItem}
               {agentChatEnabled ? chatItem : null}
               {tasksItem}
               {inboxItem}

@@ -271,7 +271,7 @@ function LegacyResponsibilityDetail({
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: "Dashboard", href: "/responsibilities" },
+      { label: "Responsibilities", href: "/responsibilities" },
       ...(title ? [{ label: title }] : []),
     ]);
   }, [setBreadcrumbs, title]);

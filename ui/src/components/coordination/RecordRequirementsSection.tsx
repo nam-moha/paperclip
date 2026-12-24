@@ -584,7 +584,7 @@ export function RequirementDetail() {
     setBreadcrumbs([
       ...(requirement?.ownerResponsibilityId && requirement.ownerResponsibilityTitle
         ? [
-            { label: "Dashboard", href: "/responsibilities" },
+            { label: "Responsibilities", href: "/responsibilities" },
             {
               label: requirement.ownerResponsibilityTitle,
               href: `/responsibilities/${encodeURIComponent(requirement.ownerResponsibilityId)}`,

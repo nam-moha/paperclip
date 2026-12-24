@@ -126,7 +126,8 @@ export function Sidebar() {
           <SidebarNavItem to="/search" label="Search" icon={Search} />
           {responsibilitiesHome ? (
             <>
-              <SidebarNavItem to="/responsibilities" label="Dashboard" icon={Compass} />
+              <SidebarNavItem to="/responsibilities" label="Responsibilities" icon={Compass} />
+              {dashboardItem}
               {tasksItem}
             </>
           ) : dashboardItem}

@@ -296,7 +296,8 @@ export function CoordinatorSidebar({ children }: { children?: ReactNode }) {
       <div className="design-sidebar-primary design-sidebar-fixed-primary">
         {newTaskButton}
         <div className="design-sidebar-primary mt-2">
-          {responsibilitiesHome && <SidebarNavItem className="design-sidebar-item" to="/responsibilities" label={t("nav.dashboard")} icon={Compass} />}
+          {responsibilitiesHome && <SidebarNavItem className="design-sidebar-item" to="/responsibilities" label="Responsibilities" icon={Compass} />}
+          {responsibilitiesHome && <SidebarNavItem className="design-sidebar-item" to="/dashboard" label={t("nav.dashboard")} icon={LayoutDashboard} />}
           <SidebarNavItem className="design-sidebar-item" to="/chats" label={t("nav.chat")} icon={MessageCircle} badge={unreadChatCount} badgeLabel={t("nav.unreadChats")} />
           <div className="group/coordinator-new relative">
             <SidebarNavItem to="/issues" label={t("nav.tasks")} icon={CircleCheck} className="design-sidebar-item pr-9" linkHandlers={tasksPrefetchHandlers} />

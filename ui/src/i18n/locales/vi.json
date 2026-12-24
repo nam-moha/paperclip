@@ -7,7 +7,7 @@
     }
   },
   "dashboard": {
-    "breadcrumb": "Tổng quan",
+    "breadcrumb": "Dashboard",
     "welcome": {
       "message": "Chào mừng đến với Paperclip. Hãy tạo tổ chức và agent đầu tiên để bắt đầu.",
       "action": "Bắt đầu"
@@ -380,7 +380,7 @@
     "newTask": "Công việc mới",
     "newTaskMobile": "Công việc mới",
     "search": "Tìm kiếm",
-    "dashboard": "Tổng quan",
+    "dashboard": "Dashboard",
     "chat": "Chat",
     "tasks": "Công việc",
     "inbox": "Hộp thư",
@@ -477,7 +477,7 @@
       "createProject": "Tạo dự án mới"
     },
     "pages": {
-      "dashboard": "Tổng quan",
+      "dashboard": "Dashboard",
       "myWork": "Việc của tôi",
       "inbox": "Hộp thư",
       "tasks": "Công việc",

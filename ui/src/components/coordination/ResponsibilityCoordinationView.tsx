@@ -125,7 +125,7 @@ export function ResponsibilityCoordinationView({
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: "Dashboard", href: "/responsibilities" },
+      { label: "Responsibilities", href: "/responsibilities" },
       ...(respTitle ? [{ label: respTitle }] : []),
     ]);
   }, [setBreadcrumbs, respTitle]);
