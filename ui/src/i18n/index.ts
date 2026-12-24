@@ -1,9 +1,10 @@
 import i18n, { type InitOptions, type TOptions } from "i18next";
 import { initReactI18next, useTranslation as useReactI18nextTranslation } from "react-i18next";
 
+import { DEVICE_STORAGE_KEYS } from "@/lib/device-storage";
 import { DEFAULT_LOCALE, i18nextResources, selectableLocales, supportedLocales } from "./locales";
 
-export const LOCALE_STORAGE_KEY = "paperclip.locale";
+export const LOCALE_STORAGE_KEY = DEVICE_STORAGE_KEYS.locale;
 
 /** Picks a stored choice first, then the browser's languages, then English. */
 export function resolveInitialLocale(
@@ -62,8 +63,12 @@ export function setLocale(locale: string) {
     window.localStorage.setItem(LOCALE_STORAGE_KEY, locale);
   } catch {
     // the choice still applies for this session
+    void i18n.changeLanguage(locale);
+    return;
   }
   void i18n.changeLanguage(locale);
+  // Text translated at build time is read once, when modules load (see source-text.ts).
+  if (import.meta.env.MODE !== "test") window.location.reload();
 }
 
 /** The locale's own name for itself, e.g. "Tiếng Việt". */

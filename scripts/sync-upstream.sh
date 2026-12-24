@@ -25,6 +25,7 @@ fi
 
 echo
 node scripts/i18n-missing.mjs vi >/dev/null
+node scripts/i18n-missing.mjs vi --source >/dev/null
 echo
-echo "Next: translate missing keys (node scripts/i18n-missing.mjs vi --json),"
+echo "Next: translate missing keys (node scripts/i18n-missing.mjs vi --json, and again with --source),"
 echo "run the UI tests, then: git push --force-with-lease origin $branch"

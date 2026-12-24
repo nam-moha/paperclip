@@ -204,6 +204,7 @@
     }
   },
   "issues": {
+    "agentTitle": "Công việc của {{name}}",
     "title": "Công việc",
     "newTask": "Công việc mới",
     "selectOrganization": "Chọn một tổ chức để xem công việc.",
@@ -600,56 +601,6 @@
       "layout": "Bố cục công việc",
       "collapseAll": "Thu gọn tất cả",
       "expandAll": "Mở rộng tất cả"
-    }
-  },
-  "taskViews": {
-    "mine": {
-      "label": "Của tôi",
-      "hint": "Giao cho bạn hoặc đang chờ bạn"
-    },
-    "unread": {
-      "label": "Chưa đọc",
-      "hint": "Công việc bạn từng tham gia có hoạt động mới"
-    },
-    "blocked": {
-      "label": "Bị chặn",
-      "hint": "Công việc bị chặn, nhóm theo việc chặn"
-    },
-    "recent": {
-      "label": "Gần đây",
-      "hint": "Mọi thứ bạn tham gia gần đây"
-    },
-    "everything": {
-      "label": "Tất cả",
-      "hint": "Công việc, phê duyệt, lượt chạy lỗi và yêu cầu tham gia"
-    },
-    "archived": {
-      "label": "Đã lưu trữ",
-      "hint": "Công việc bạn đã lưu trữ"
-    },
-    "needs_attention": {
-      "label": "Cần chú ý",
-      "hint": "Công việc đang chờ quyết định"
-    },
-    "all": {
-      "label": "Tất cả công việc",
-      "hint": "Mọi công việc trong tổ chức"
-    },
-    "active": {
-      "label": "Đang hoạt động",
-      "hint": "Công việc đang mở, đang chạy hoặc chưa"
-    },
-    "backlog": {
-      "label": "Tồn đọng",
-      "hint": "Chưa bắt đầu"
-    },
-    "done": {
-      "label": "Hoàn thành",
-      "hint": "Đã xong và đã huỷ"
-    },
-    "groups": {
-      "myWork": "Việc của tôi",
-      "organization": "Tổ chức"
     }
   }
 }
