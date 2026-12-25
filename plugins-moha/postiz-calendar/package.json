@@ -1,0 +1,16 @@
+{
+  "name": "@moha/plugin-postiz-calendar",
+  "version": "0.4.1",
+  "description": "Lịch đăng bài Postiz trong Paperclip (chỉ xem)",
+  "private": true,
+  "type": "module",
+  "paperclipPlugin": {
+    "manifest": "./dist/manifest.js",
+    "worker": "./dist/worker.js",
+    "ui": "./dist/ui/"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test calendar.test.mjs"
+  }
+}
